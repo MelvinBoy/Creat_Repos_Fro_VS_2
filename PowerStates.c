@@ -281,25 +281,7 @@ void ProcessPowerState(void)
       GPIO_write(PMIC_ON_B, 1); //B12
       // Wait 30ms
       vTaskDelay(pdMS_TO_TICKS(30));
-
-/*
-      // check all internal Voltages (except PMIC_5V which is enabled later)
-      uint8_t voltage_test[NUM_OF_ADCHANNELS];      
-      voltage_test[1]=BMC_VIN; voltage_test[2]=0xff;
-      uint8_t i=1;
-      while(voltage_test[i]<0xff && waitForVoltage((ADChannels)voltage_test[i], 1000)) i++;
-
-      if(g_stSemaInfo.PowerState != POWERUP)
-        break;
-      else if(voltage_test[i]<0xff)    // voltage failure?   
-      {
-        g_stSemaInfo.ExceptionCode = (ErrorCode)(voltage_test[i]+1);
-        xQueueSendToFront(g_StatusLEDQueue, (uint32_t*)&g_stSemaInfo.ExceptionCode, pdFALSE);
-        g_stSemaInfo.PowerRestart = (PowerRestartEvent)(voltage_test[i]+1);
-        g_stSemaInfo.PowerState = REPOWERUP;
-        break;
-      }
-*/  
+ 
       // Check Signal: Wait for POR_B_BMC
 //      if(!waitForSignal(POR_B_BMC, 1, 500))
       if(!waitForSignal(POR_B_BMC, 1, 5000))        
@@ -407,7 +389,6 @@ void ProcessPowerState(void)
       vTaskDelay(pdMS_TO_TICKS(200));//AVA-1000 project need change this delay time to 8000.
 
       // Re-power the system
-//      GPIO_write(SYS_nRST, 1);
       g_stSemaInfo.PowerState = POWERUP;
     }
     break;
@@ -475,9 +456,6 @@ void ProcessPowerState(void)
       // PMIC off
       GPIO_write(PMIC_ON_B, 0);
 
-//      GPIO_write(BMC_BKLT_EN, 0);
-//      GPIO_write(BMC_LVDS_VDDEN, 0);
-
       // Power-off carrier
       GPIO_write(BMC_1P8_CARRIER_STBY_L, 0);
       GPIO_write(BMC_1P8_CARRIER_PWR_ON, 0);
@@ -499,15 +477,6 @@ void ProcessPowerState(void)
 
         // Stop counters
         StopPeriodic();
-
-        // Disable S0 output pins
-//        GPIOOutputTriState(BMC_LVDS_VDDEN);
-//        GPIOOutputTriState(BMC_BKLT_EN);
-//
-//        uint32_t val[4];
-//        val[0] = GPIO_read(PMIC_ON_REQ_B);
-//        val[1] = GPIO_read(PMIC_SLEEP_BMC);
-//        val[2] = GPIO_read(BMC_SYSRST_L);
       }
       else
       {
