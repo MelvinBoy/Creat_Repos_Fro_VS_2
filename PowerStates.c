@@ -338,7 +338,7 @@ void ProcessPowerState(void)
 
     /* ==================== Systemstate ==================== */
     case S0STATE:
-    { uart_PrtString("case S0STATE\r\n");
+    {
       if(!g_stSemaInfo.LED_in_use) GPIO_write(BMC_STATUS, LED_OFF);
 
 //      uart_PrtString("g_stSemaInfo.SystemRestart=");

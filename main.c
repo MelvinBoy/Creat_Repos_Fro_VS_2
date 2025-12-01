@@ -17,7 +17,7 @@
 #include "hw_defines.h"
 #include "Devices.h"
 
-__root const char appl_version[65] = "BMC LEC-iMX8MP 1v6 "__DATE__" (c) ADLINK Technology Inc.\0";
+__root const char appl_version[65] = "BMC LEC-iMX8MP 1v7 "__DATE__" (c) ADLINK Technology Inc.\0";
 
 
 //-----------------------------------------------------------------------------
